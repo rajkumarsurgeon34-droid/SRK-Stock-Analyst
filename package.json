@@ -1,0 +1,36 @@
+{
+  "name": "srk-stock-analyst",
+  "productName": "SRK Stock Analyst",
+  "version": "1.0.0",
+  "description": "SRK Stock Analyst — AI daily decision reports for NSE/BSE stocks (Android, Windows 11, web). Based on ZhuLinsen/daily_stock_analysis.",
+  "author": "Dr. M. Rajkumar (SRK)",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "daily": "node scripts/daily.mjs",
+    "daily:test": "node scripts/daily.mjs --dry-run --force",
+    "test": "node tests/core.test.mjs",
+    "build:win": "electron-builder --win --publish never",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "nodemailer": "^6.9.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.srk.stockanalyst",
+    "productName": "SRK Stock Analyst",
+    "files": ["electron/**", "www/**", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "SRK Stock Analyst" }
+  }
+}

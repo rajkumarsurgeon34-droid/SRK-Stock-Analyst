@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>SRK Stock Analyst</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">SRK</span><div><b>Stock Analyst</b><small id="modeLabel">NSE · BSE · AI daily reports</small></div></div>
+    <button id="runBtn" class="primary">▶ Analyse now</button>
+  </header>
+
+  <nav>
+    <button data-tab="dash" class="active">📊 Today</button>
+    <button data-tab="watch">⭐ Watchlist</button>
+    <button data-tab="hist">🕘 History</button>
+    <button data-tab="set">⚙️ Settings</button>
+  </nav>
+
+  <main>
+    <section id="dash" class="tab active">
+      <div id="progress" class="card hidden"><div class="bar"><i id="barFill"></i></div><p id="progressText"></p></div>
+      <div id="dashBody"><div class="empty">No report yet. Add stocks to your watchlist and tap <b>Analyse now</b>.</div></div>
+    </section>
+
+    <section id="watch" class="tab">
+      <div class="card">
+        <label>Add NSE / BSE stock</label>
+        <div class="row"><input id="symInput" placeholder="e.g. RELIANCE, TCS, BSE:500325" autocomplete="off" /><button id="addBtn" class="primary">Add</button></div>
+        <div id="suggest"></div>
+        <small class="hint">Plain names are NSE (RELIANCE → RELIANCE.NS). Use BSE: or a 6-digit code for BSE.</small>
+      </div>
+      <div class="card"><label>Import a list</label>
+        <textarea id="bulkInput" rows="3" placeholder="Paste symbols separated by commas or new lines"></textarea>
+        <button id="bulkBtn">Import</button>
+      </div>
+      <ul id="watchList" class="list"></ul>
+    </section>
+
+    <section id="hist" class="tab"><ul id="histList" class="list"></ul></section>
+
+    <section id="set" class="tab">
+      <div class="card">
+        <h3>🤖 AI (Google Gemini)</h3>
+        <label>Gemini API key <a href="https://aistudio.google.com/apikey" target="_blank">get a free key</a></label>
+        <input id="apiKey" type="password" placeholder="Leave empty to use technical rules only" />
+        <label>Model</label><input id="model" placeholder="gemini-2.5-flash" />
+        <label>Delay between stocks (seconds, for free-tier limits)</label><input id="delay" type="number" min="0" value="4" />
+      </div>
+      <div class="card">
+        <h3>✈️ Telegram</h3>
+        <label>Bot token (from @BotFather)</label><input id="tgToken" type="password" />
+        <label>Chat ID</label><input id="tgChat" placeholder="e.g. 123456789" />
+        <label class="check"><input id="tgAuto" type="checkbox" /> Send to Telegram after every in-app analysis</label>
+        <button id="tgTest">Send test message</button>
+      </div>
+      <div class="card">
+        <h3>☁️ Daily cloud reports</h3>
+        <label>Web dashboard URL (GitHub Pages of your SRK-Stock-Analyst repo)</label>
+        <input id="cloudUrl" placeholder="https://YOUR-USERNAME.github.io/SRK-Stock-Analyst/" />
+        <small class="hint">The app loads the daily 4 pm report made by GitHub Actions from here. Email is sent by that daily job.</small>
+      </div>
+      <button id="saveBtn" class="primary wide">Save settings</button>
+      <p class="disclaimer">SRK Stock Analyst is based on ZhuLinsen/daily_stock_analysis (MIT). For learning and research only — not investment advice.</p>
+    </section>
+  </main>
+
+  <div id="modal" class="hidden"><div class="sheet"><button id="closeModal" class="close">✕</button><div id="modalBody"></div></div></div>
+  <div id="toast" class="hidden"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

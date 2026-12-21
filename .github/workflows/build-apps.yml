@@ -1,0 +1,60 @@
+name: Build SRK Stock Analyst apps
+
+on:
+  push:
+    branches: [main]
+    paths: ['www/**', 'electron/**', 'package.json', 'capacitor.config.json', '.github/workflows/build-apps.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install --no-audit --no-fund
+      - name: Create Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../SRK-Stock-Analyst.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: SRK-Stock-Analyst-Android, path: SRK-Stock-Analyst.apk }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: SRK Stock Analyst — Android (latest)
+          body: Download SRK-Stock-Analyst.apk on your phone and install it.
+          files: SRK-Stock-Analyst.apk
+          make_latest: false
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with: { name: SRK-Stock-Analyst-Windows, path: dist/*.exe }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-latest
+          name: SRK Stock Analyst — Windows 11 (latest)
+          body: Run the Setup .exe to install, or use the portable .exe without installing.
+          files: dist/*.exe
+          make_latest: true
